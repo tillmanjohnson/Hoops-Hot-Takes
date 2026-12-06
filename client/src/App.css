@@ -186,3 +186,16 @@ input:focus, textarea:focus, select:focus {
     flex-wrap: wrap;
   }
 }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}

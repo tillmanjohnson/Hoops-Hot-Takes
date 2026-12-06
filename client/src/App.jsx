@@ -18,6 +18,7 @@ function App() {
   const [message, setMessage] = useState("");
 
   const [selected, setSelected] = useState(null);
+  const [creating, setCreating] = useState(false);
   const [replyBody, setReplyBody] = useState("");
 
   useEffect(() => {
@@ -115,6 +116,7 @@ function App() {
       setTitle("");
       setBody("");
       setTopic("General");
+      setCreating(false);
       await loadPosts();
     } catch (err) {
       setError("Could not reach the server.");
@@ -202,6 +204,7 @@ function App() {
     await fetch(API_BASE + "/logout", { method: "POST", credentials: "include" });
     setUser(null);
     setMessage("");
+    setCreating(false);
   }
 
   return (
@@ -259,17 +262,48 @@ function App() {
             <p>Log in to reply.</p>
           )}
         </div>
-      ) : (
-        <>
+      ) : creating && user ? (
+        <form onSubmit={handleAddPost}>
+          <h2>New post</h2>
           <label>
-            Filter by topic
-            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-              <option value="">All</option>
+            Title
+            <input value={title} onChange={(e) => setTitle(e.target.value)} />
+          </label>
+          <label>
+            Body
+            <textarea value={body} onChange={(e) => setBody(e.target.value)} />
+          </label>
+          <label>
+            Topic
+            <select value={topic} onChange={(e) => setTopic(e.target.value)}>
               {topics.map((t) => (
                 <option key={t} value={t}>{t}</option>
               ))}
             </select>
           </label>
+          <div className="form-buttons">
+            <button type="submit">Post</button>
+            <button type="button" onClick={() => setCreating(false)}>Cancel</button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <div className="toolbar">
+            <label>
+              Filter by topic
+              <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+                <option value="">All</option>
+                {topics.map((t) => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            {user ? (
+              <button onClick={() => setCreating(true)}>New post</button>
+            ) : (
+              <span>Log in to post.</span>
+            )}
+          </div>
 
           {loading ? (
             <p>Loading...</p>
@@ -289,31 +323,6 @@ function App() {
                 </li>
               ))}
             </ul>
-          )}
-
-          {!user && <p>Log in to post.</p>}
-
-          {user && (
-            <form onSubmit={handleAddPost}>
-              <h2>New post</h2>
-              <label>
-                Title
-                <input value={title} onChange={(e) => setTitle(e.target.value)} />
-              </label>
-              <label>
-                Body
-                <textarea value={body} onChange={(e) => setBody(e.target.value)} />
-              </label>
-              <label>
-                Topic
-                <select value={topic} onChange={(e) => setTopic(e.target.value)}>
-                  {topics.map((t) => (
-                    <option key={t} value={t}>{t}</option>
-                  ))}
-                </select>
-              </label>
-              <button type="submit">Post</button>
-            </form>
           )}
         </>
       )}
