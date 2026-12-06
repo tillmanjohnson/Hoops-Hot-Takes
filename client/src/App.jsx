@@ -291,6 +291,8 @@ function App() {
             </ul>
           )}
 
+          {!user && <p>Log in to post.</p>}
+
           {user && (
             <form onSubmit={handleAddPost}>
               <h2>New post</h2>
