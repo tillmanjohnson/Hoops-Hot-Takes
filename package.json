@@ -1,0 +1,11 @@
+{
+    "name": "hoops-hot-takes",
+    "version": "1.0.0",
+    "engines": {
+      "node": ">=22"
+    },
+    "scripts": {
+      "build": "cd client && npm install && npm run build && cd ../server && npm install",
+      "start": "cd server && npm start"
+    }
+  }
