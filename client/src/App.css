@@ -1,0 +1,188 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: black;
+  color: white;
+  margin: 0;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+h1 {
+  color: darkorange;
+  font-size: 2.4rem;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 0 0 25px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid darkorange;
+}
+
+h2, h3 {
+  color: white;
+}
+
+p {
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: dimgray;
+  border-left: 5px solid darkorange;
+  border-radius: 8px;
+  transition: transform 0.15s, background 0.15s;
+}
+
+li:hover {
+  background: gray;
+  transform: translateX(3px);
+}
+
+.info {
+  flex: 1;
+}
+
+.info strong {
+  font-size: 1.1rem;
+}
+
+.meta {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: lightgray;
+}
+
+.topic {
+  display: inline-block;
+  background: darkorange;
+  color: black;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-right: 4px;
+}
+
+.post-detail {
+  background: dimgray;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.post-detail > p {
+  background: black;
+  padding: 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.post-detail li {
+  background: black;
+}
+
+.post-detail li:hover {
+  background: dimgray;
+}
+
+.error {
+  background: maroon;
+  color: mistyrose;
+  border: 1px solid firebrick;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+button {
+  background: darkorange;
+  color: black;
+  border: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: orange;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: dimgray;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+form h2 {
+  margin: 0;
+}
+
+form label {
+  display: block;
+  font-weight: bold;
+  color: gainsboro;
+}
+
+label {
+  color: gainsboro;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: black;
+  color: white;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+select {
+  width: auto;
+  min-width: 160px;
+  margin-left: 10px;
+}
+
+form select {
+  width: 100%;
+  margin-left: 0;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: darkorange;
+}
+
+@media (max-width: 520px) {
+  li {
+    flex-wrap: wrap;
+  }
+}
